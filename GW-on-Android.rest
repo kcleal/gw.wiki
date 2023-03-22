@@ -1,0 +1,48 @@
+Installing GW on Android
+---------------------
+
+This is a guide to installing GW on your android phone/tablet. Basically we will be adding a Linux desktop environment to your device so you can potentially use other bioinformatics tools, not just GW!
+
+Prerequisites
+-------------
+
+- `Termux <https://f-droid.org/en/packages/com.termux/>`_  - a terminal emulator. Get this from the `fdroid <https://f-droid.org/en/>`_ repository
+- `VNC viewer <https://play.google.com/store/apps/details?id=com.realvnc.viewer.android&hl=en_GB&gl=US/>`_  - this is the screen sharing tool for your Linux VM
+- ~1GB temp space
+
+Installation
+------------
+Currently GW is built from source
+
+- Open the termux app
+
+- Update the package manager and grab GW
+```
+pkg update
+pkg install git
+git clone https://github.com/kcleal/gw
+```
+
+- Install GW and recommended software, then restart termux. Experienced users may want to edit ``termux_build.sh`` to suit their needs. GW will now be installed in ``~/.local/bin``
+
+```
+bash gw/deps/termux_build.sh
+```
+
+- Start the vncserver in termux app. This will enable screen sharing with your vnc viewer. You will be asked to set a password!
+``vncserver -localhost``
+
+You should see a message like ``New 'localhost:1 ()' desktop is localhost:1``. This is telling you that the screen is hosted at display `:1`, so the connection port will (normally) be 5901.
+- Open VNC Viewer. Add a new connection to ``127.0.0.1:5901``
+
+You should now see a Linux desktop environment, with access to a terminal and a working copy of GW. 
+
+Debugging
+---------
+- Check if your ``DISPLAY`` variable is set by using ``echo $DISPLAY``. You can use ``export DISPLAY=":1"`` to set this.
+
+- Check to see what vncservers are already running using ``vncserver -list``. You can kill a server by using ``vncserver -kill :1``, for example.
+
+- You may have an x11 lock file located in ``~/usr/tmp``, remove this might help ``rm -rf ~/usr/tmp/.X*``
+ 
+
