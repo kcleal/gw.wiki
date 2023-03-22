@@ -37,6 +37,8 @@ You should see a message like ``New 'localhost:1 ()' desktop is localhost:1``. T
 
 You should now see a Linux desktop environment, with access to a terminal and a working copy of GW. 
 
+Note: to access files outside of termux on the device, run ``termux-setup-storage`` and allow file permissions.
+
 Debugging
 ---------
 - Check if your ``DISPLAY`` variable is set by using ``echo $DISPLAY``. You can use ``export DISPLAY=":1"`` to set this.
@@ -44,5 +46,12 @@ Debugging
 - Check to see what vncservers are already running using ``vncserver -list``. You can kill a server by using ``vncserver -kill :1``, for example.
 
 - You may have an x11 lock file located in ``~/usr/tmp``, remove this might help ``rm -rf ~/usr/tmp/.X*``
+
+Useful links to aid with debugging:
+
+https://wiki.termux.com/wiki/Building_packages
+https://wiki.termux.com/wiki/Termux-setup-storage
+https://wiki.termux.com/wiki/Graphical_Environment
+
  
 
