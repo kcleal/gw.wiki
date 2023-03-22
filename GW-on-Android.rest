@@ -1,13 +1,13 @@
 Installing GW on Android
 ---------------------
 
-This is a guide to installing GW on your android phone/tablet. Basically we will be adding a Linux desktop environment to your device so you can potentially use other bioinformatics tools, not just GW!
+This is a guide to installing GW on your android phone/tablet. Basically we will be adding a Linux desktop environment (DE) to your device so you can potentially use other bioinformatics tools, not just GW!
 
 Prerequisites
 -------------
 
 - `Termux <https://f-droid.org/en/packages/com.termux/>`_  - a terminal emulator. Get this from the `fdroid <https://f-droid.org/en/>`_ repository
-- `VNC viewer <https://play.google.com/store/apps/details?id=com.realvnc.viewer.android&hl=en_GB&gl=US/>`_  - this is the screen sharing tool for your Linux VM
+- `VNC viewer <https://play.google.com/store/apps/details?id=com.realvnc.viewer.android&hl=en_GB&gl=US/>`_  - this is the screen sharing tool for your Linux DE
 - ~1GB temp space
 
 Installation
