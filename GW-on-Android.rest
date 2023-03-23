@@ -18,7 +18,8 @@ GW can be installed using the package manager
 - Update the package manager and grab GW
 ```
 pkg update -y 
-pkg install -y x11-repo gw aterm tigervnc
+pkg install -y x11-repo
+pkg install -y gw aterm tigervnc
 ```
 
 The following are recommended to use GW interactively, but not essential:
