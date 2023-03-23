@@ -66,8 +66,8 @@ gw -b test.bam test.fa
 ```
 then typing ``:goto chr1`` whilst the gw window is selected.
 
-Recommended
------------
+Next steps
+----------
 
 Running the vncserver command for the first time and entering a password should create a ``.vnc`` directory in home. Within ``.vnc`` the ``xstartup`` file can be edited by commenting out the ``aterm -geometry 80x24*10+10 -ls &`` and ``twm &`` lines, then appending ``xfce4-session4 &`` to the bottom to avoid having to enter this whenever the vncserver is started.
 
@@ -86,5 +86,4 @@ https://wiki.termux.com/wiki/Building_packages
 https://wiki.termux.com/wiki/Termux-setup-storage
 https://wiki.termux.com/wiki/Graphical_Environment
 
-Quality
 
