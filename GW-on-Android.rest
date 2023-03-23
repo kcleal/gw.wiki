@@ -17,7 +17,7 @@ GW can be installed using the package manager
 
 - Update the package manager and grab GW
 ```
-pkg update -y    # select default options when prompted
+pkg update -y # select default options when prompted
 pkg install -y x11-repo
 pkg install -y gw aterm tigervnc
 ```
@@ -44,6 +44,35 @@ You should now see a Linux desktop environment, with access to a nicer terminal 
 
 To access files outside of termux on the device, run ``termux-setup-storage`` in termux and allow file permissions. You can then connect external hard drives, for example.
 
+Testing
+-------
+
+To test gw, you can use any bam file with its reference file. A test bam and fa can be downloaded by cloning gw from github.
+
+```
+pkg install git
+git clone https://github.com/kcleal/gw.git
+```
+
+These files are found in the gw/test directory, and can be viewed with.
+
+```
+cd gw/test
+gw -r chr1 -b test.bam test.fa
+```
+or
+```
+gw -b test.bam test.fa
+```
+then typing ``:goto chr1`` whilst the gw window is selected.
+
+Recommended
+-----------
+
+Running the vncserver command for the first time and entering a password should create a ``.vnc`` directory in home. Within ``.vnc`` the ``xstartup`` file can be edited by commenting out the ``aterm  -geometry 80x24*10+10 -ls &`` and ``twm &`` lines, then appending ``xfce4-session4 &`` to the bottom to avoid having to enter this whenever the vncserver is started.
+
+The ``vncserver`` command can also be used with ``-geometry 1920x1080`` to increase the screen size of the vncserver. This can also be avoided having to be added every time by creating an alias in the ``~/.bashrc`` file. If the ``.bashrc`` does not exist within the home directory, one can be obtained with ``cp $PREFIX/etc/bash.bashrc ~/.bashrc``. An alias can be created by adding the line ``alias vncstart="vncserver -geometry 1920x1080"`` then ``source ~/.bashrc``. 
+
 Debugging
 ---------
 
@@ -57,5 +86,5 @@ https://wiki.termux.com/wiki/Building_packages
 https://wiki.termux.com/wiki/Termux-setup-storage
 https://wiki.termux.com/wiki/Graphical_Environment
 
- 
+Quality
 
