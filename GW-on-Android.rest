@@ -69,7 +69,7 @@ then typing ``:goto chr1`` whilst the gw window is selected.
 Recommended
 -----------
 
-Running the vncserver command for the first time and entering a password should create a ``.vnc`` directory in home. Within ``.vnc`` the ``xstartup`` file can be edited by commenting out the ``aterm  -geometry 80x24*10+10 -ls &`` and ``twm &`` lines, then appending ``xfce4-session4 &`` to the bottom to avoid having to enter this whenever the vncserver is started.
+Running the vncserver command for the first time and entering a password should create a ``.vnc`` directory in home. Within ``.vnc`` the ``xstartup`` file can be edited by commenting out the ``aterm -geometry 80x24*10+10 -ls &`` and ``twm &`` lines, then appending ``xfce4-session4 &`` to the bottom to avoid having to enter this whenever the vncserver is started.
 
 The ``vncserver`` command can also be used with ``-geometry 1920x1080`` to increase the screen size of the vncserver. This can also be avoided having to be added every time by creating an alias in the ``~/.bashrc`` file. If the ``.bashrc`` does not exist within the home directory, one can be obtained with ``cp $PREFIX/etc/bash.bashrc ~/.bashrc``. An alias can be created by adding the line ``alias vncstart="vncserver -geometry 1920x1080"`` then ``source ~/.bashrc``. 
 
