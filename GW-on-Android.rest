@@ -80,7 +80,7 @@ Debugging
 
 - Check to see what vncservers are already running using ``vncserver -list``. You can kill a server by using ``vncserver -kill :1``, for example.
 
-- You may have an x11 lock file located in ``~/usr/tmp``, remove this might help ``rm -rf ~/usr/tmp/.X*``
+- You may have an x11 lock file located in ``$PREFIX/tmp``, remove this might help ``rm -rf $PREFIX/tmp/.X*``
 
 Useful links to aid with debugging:
 
