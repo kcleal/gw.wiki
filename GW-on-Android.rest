@@ -36,7 +36,7 @@ You should see a message like ``New 'localhost:1 ()' desktop is localhost:1``. T
 
 You will see an ``aterm`` window. It is possible to run GW from here, although we recommend starting xfce for a full linux desktop. Type this into the aterm window:
 ```
-xfce4-session
+xfce4-session &
 ```
 
 You should now see a Linux desktop environment, with access to a nicer terminal (located on the bar at the bottom of the screen). 
