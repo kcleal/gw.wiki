@@ -64,7 +64,7 @@ or
 ```
 gw -b test.bam test.fa
 ```
-then typing ``:goto chr1`` whilst the gw window is selected.
+then typing ``:chr1`` or ``:goto chr1`` whilst the gw window is selected.
 
 Next steps
 ----------
