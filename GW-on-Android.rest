@@ -33,21 +33,22 @@ Usage
 ``vncserver -localhost``
 
 You should see a message like ``New 'localhost:1 ()' desktop is localhost:1``. This is telling you that the screen is hosted at display `:1`, so the connection port will (normally) be 5901.
+
 - Open ``VNC Viewer``. Add a new connection to ``127.0.0.1:5901`` and type in password.
 
-You will see an ``aterm`` window. It is possible to run GW from here, although we recommend starting xfce for a full linux desktop. Type this into the aterm window:
+You will see an ``aterm`` terminal window. It is possible to run GW from here, although it's worth going an extra step and starting xfce for a full linux desktop. Type this into the aterm window:
 ```
 xfce4-session &
 ```
 
 You should now see a Linux desktop environment, with access to a nicer terminal (located on the bar at the bottom of the screen). 
 
-To access files outside of termux on the device, run ``termux-setup-storage`` in termux and allow file permissions. You can then connect external hard drives, for example.
+- To access files outside of termux on the device, run ``termux-setup-storage`` in termux and allow file permissions. You can then connect external hard drives, for example.
 
 Testing
 -------
 
-To test gw, you can use any bam file with its reference file. A test bam and fa can be downloaded by cloning gw from github.
+To test gw, you can use any bam file with its reference fasta file. A test bam and fasta can be downloaded by cloning gw from github.
 
 ```
 pkg install git
@@ -60,18 +61,40 @@ These files are found in the gw/test directory, and can be viewed with.
 cd gw/test
 gw -r chr1 -b test.bam test.fa
 ```
-or
-```
-gw -b test.bam test.fa
-```
-then typing ``:chr1`` or ``:goto chr1`` whilst the gw window is selected.
 
 Next steps
 ----------
 
-Running the vncserver command for the first time and entering a password should create a ``.vnc`` directory in home. Within ``.vnc`` the ``xstartup`` file can be edited by commenting out the ``aterm -geometry 80x24*10+10 -ls &`` and ``twm &`` lines, then appending ``xfce4-session4 &`` to the bottom to avoid having to enter this whenever the vncserver is started.
+Running the vncserver command for the first time and entering a password will create a ``.vnc`` folder in your home directory. 
 
-The ``vncserver`` command can also be used with ``-geometry 1920x1080`` to increase the screen size of the vncserver. This can also be avoided having to be added every time by creating an alias in the ``~/.bashrc`` file. If the ``.bashrc`` does not exist within the home directory, one can be obtained with ``cp $PREFIX/etc/bash.bashrc ~/.bashrc``. An alias can be created by adding the line ``alias vncstart="vncserver -geometry 1920x1080"`` then ``source ~/.bashrc``.
+The ``.vnc/xstartup`` file can be edited to automatically launch an xfce session when you start ``vncserver -localhost``. 
+
+To enable this, remove these lines from ``.vnc/xstartup``:
+
+```
+aterm -geometry 80x24*10+10 -ls &
+twm &
+```
+
+Then add this line:
+
+```
+xfce4-session4 &
+```
+
+Now xfce will start whenever the vncserver is started.
+
+Also, you can also save yourself some typing every session by editing .bashrc.
+
+If the ``.bashrc`` does not exist within the home directory, one can be obtained with ``cp $PREFIX/etc/bash.bashrc ~/.bashrc``.
+
+Add this to your .bashrc:
+
+```
+alias vnc="vncserver -geometry 1920x1080 -localhost"
+```
+
+Now, typing ``vnc`` will launch the server with less typing!
 
 To get a gw config ``cp $PREFIX/share/doc/gw/gw.ini ~/.gw.ini``.
 
