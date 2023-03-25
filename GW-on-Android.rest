@@ -24,7 +24,7 @@ pkg install -y gw aterm tigervnc
 
 The following are recommended to use GW interactively, but not essential:
 ```
-pkg install -y xfce4 vim
+pkg install -y xfce4 vim kitty
 ```
 
 Usage
@@ -41,7 +41,7 @@ You will see an ``aterm`` terminal window. It is possible to run GW from here, a
 xfce4-session &
 ```
 
-You should now see a Linux desktop environment, with access to a nicer terminal (located on the bar at the bottom of the screen). 
+You should now see a Linux desktop environment, with access to kitty - a nicer terminal than aterm. Kitty also works well for accessing data on remote servers using your Android device. 
 
 - To access files outside of termux on the device, run ``termux-setup-storage`` in termux and allow file permissions. You can then connect external hard drives, for example.
 
