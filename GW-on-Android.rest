@@ -41,7 +41,7 @@ You will see an ``aterm`` terminal window. It is possible to run GW from here, a
 xfce4-session &
 ```
 
-You should now see a Linux desktop environment, with access to kitty - a nicer terminal than aterm. Kitty also works well for accessing data on remote servers using your Android device. 
+You should now see a Linux desktop environment, with access to kitty - a nicer terminal than aterm (see top-left menu Applications -> System -> Kitty). Kitty also works well for accessing data on remote servers using your Android device. 
 
 - To access files outside of termux on the device, run ``termux-setup-storage`` in termux and allow file permissions. You can then connect external hard drives, for example.
 
@@ -65,38 +65,22 @@ gw -r chr1 -b test.bam test.fa
 Next steps
 ----------
 
-Running the vncserver command for the first time and entering a password will create a ``.vnc`` folder in your home directory. 
+The gw config file currently ends up in an obscure location. To get gw to read it copy it to your home directory using ``cp $PREFIX/share/doc/gw/gw.ini ~``.
 
-The ``.vnc/xstartup`` file can be edited to automatically launch an xfce session when you start ``vncserver -localhost``. 
+You can also save yourself some typing every session by editing .bashrc.
 
-To enable this, remove these lines from ``.vnc/xstartup``:
-
-```
-aterm -geometry 80x24*10+10 -ls &
-twm &
-```
-
-Then add this line:
-
-```
-xfce4-session4 &
-```
-
-Now xfce will start whenever the vncserver is started.
-
-Also, you can also save yourself some typing every session by editing .bashrc.
-
-If the ``.bashrc`` does not exist within the home directory, one can be obtained with ``cp $PREFIX/etc/bash.bashrc ~/.bashrc``.
+If you dont have .bashrc in your termux home directory, copy the one from ``cp $PREFIX/etc/bash.bashrc ~/.bashrc``.
 
 Add this to your .bashrc:
 
 ```
 alias vnc="vncserver -geometry 1920x1080 -localhost"
+alias desktop="xfce4-session &"
 ```
 
-Now, typing ``vnc`` will launch the server with less typing!
+Now, typing ``vnc`` in termux will launch the vncserver. When you open your VNC Viewer, typing desktop will start an xfce4 session.
 
-To get a gw config ``cp $PREFIX/share/doc/gw/gw.ini ~/.gw.ini``.
+
 
 Debugging
 ---------
